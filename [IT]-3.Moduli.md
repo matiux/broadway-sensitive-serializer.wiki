@@ -1,1 +1,1 @@
-wip
+![Architecture diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/e0b35b968020f4eccc4c2975a4eafe36279cc024/doc/broadway-sensitive-serializer-architecture.svg)
