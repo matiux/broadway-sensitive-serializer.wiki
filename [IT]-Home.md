@@ -14,3 +14,6 @@ Quando utilizziamo il pattern CQRS+ES abbiamo quindi un Event Store nel quale ve
 
 ### Art. 17 GDPR - Diritto alla cancellazione - Diritto all'oblio
 La normativa dice: L'interessato ha il diritto di ottenere dal titolare del trattamento la cancellazione dei dati personali che lo riguardano senza ingiustificato ritardo e il titolare del trattamento ha l'obbligo di cancellare senza ingiustificato ritardo i dati personali. [Versione completa](https://www.altalex.com/documents/news/2018/04/12/articolo-17-gdpr-diritto-all-oblio)
+
+### CQRS + ES + GDPR
+Abbiamo detto che nel pattern CQRS + ES l'Event Store è immutabile e abbiamo anche detto che per essere compliant con la GDPR, un utente può richiedere la cancellazione dei suoi dati. Messa così sembra un paradosso no? Perchè cancellare i dati di un utente in un sistema CQRS + ES vorrebbe dire o cancellare gli eventi dall'Event Store o modificare gli eventi esistenti. Entrambe cose che non possiamo fare. Gli eventi di compensazione in questo caso non ci aiuterebbero in quanto tornando indietro nella storia, potremmo sempre recuperare i dati dell'utente.
