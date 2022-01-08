@@ -1,5 +1,5 @@
 ## Aggregato
-Dato che questa wiki non vuole essere un manuale completo ai concetti in questione, ci limiteremo a chiamare il Modello, Aggregato e a ricordarci che l'Aggregato, in quanto tale, è la sorgente dei nostri eventi di dominio; un client chiederà all'aggregato `User` di creare un nuovo utente, richiesta che comporterà non solo la creazione dell'istanza, ma anche del relativo evento, `UserCreated`.
+Dato che questa wiki non vuole essere un manuale completo sui concetti in questione, ci limiteremo a chiamare il Modello, Aggregato e a ricordarci che l'Aggregato, in quanto tale, è la sorgente dei nostri eventi di dominio; un client chiederà all'Aggregato `User` di creare un nuovo utente, richiesta che comporterà non solo la creazione dell'istanza, ma anche del relativo evento, `UserCreated`.
 
 ```php
 class BroadwayUsers extends EventSourcingRepository implements Users
@@ -42,7 +42,7 @@ private function insertMessage(Connection $connection, DomainMessage $domainMess
         'uuid' => $this->convertIdentifierToStorageValue((string) $domainMessage->getId()),
         'playhead' => $domainMessage->getPlayhead(),
         'metadata' => json_encode($this->metadataSerializer->serialize($domainMessage->getMetadata())),
-        'payload' => json_encode($this->payloadSerializer->serialize($domainMessage->getPayload())),
+        'payload' => json_encode($this->payloadSerializer->serialize($domainMessage->getPayload())),    // <-----
         'recorded_on' => $domainMessage->getRecordedOn()->toString(),
         'type' => $domainMessage->getType(),
     ];
@@ -52,3 +52,5 @@ private function insertMessage(Connection $connection, DomainMessage $domainMess
 ```
 
 Quando si istanzia l'`EventSourcingRepository` è necessario iniettare un serializzatore (`$this->payloadSerializer`) che nel caso dell'implementazione di default di Broadway si tratta di `SimpleInterfaceSerializer` che implementa l'interfaccia `Broadway\Serializer`. `SimpleInterfaceSerializer` non fa altro che chiamare sull'evento da serializzare il metodo `Broadway\Serializer::serialize($object): array` o `Broadway\Serializer::deserialize(array $serializedObject)` nel caso si tratti di lettura dall'Event Store dove è necessario ricreare l'evento a partire dal payload.
+
+Concentriamoci per ora sul metodo `Broadway\Serializer::serialize($object): array` che, come si legge dalla firma, ritorna un array che successivamente viene convertito in json grazie alla funzione `json_encode()` di PHP.
