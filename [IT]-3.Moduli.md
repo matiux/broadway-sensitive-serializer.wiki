@@ -7,7 +7,7 @@ Il modulo `DataManager` si occupa della criptazione e decriptazione dei dati, de
 ### Interfaccia SensitiveDataManager
 È l'interfaccia per i servizi di criptazione e decriptazione di stringhe. Chiede l'implementazione dei metodi `encrypt` e `decrypt`, nei quali implementare la propria logica concreta. L'interfaccia mette anche a disposizione la costante pubblica `SensitiveDataManager::IS_SENSITIZED_INDICATOR` che viene utilizzata come prefisso nelle stringhe criptate al fine di capire se una stringa è in chiaro o no. Questa verifica la si può fare con il tool `SensitiveTool::isSensitized(string $data): bool`.
 
-La libreria mette a disposizione un'implementazione di questa interfaccia che strutta l'algoritmo AES256
+La libreria mette a disposizione un'implementazione di questa interfaccia che strutta l'algoritmo AES256: `AES256SensitiveDataManager`
 
 ## Architecture diagram
 ![Architecture diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/e0b35b968020f4eccc4c2975a4eafe36279cc024/doc/broadway-sensitive-serializer-architecture.svg)
