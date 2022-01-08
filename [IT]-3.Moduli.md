@@ -54,7 +54,13 @@ Il parametro [`PayloadSensitizer::$automaticAggregateKeyCreation`](https://githu
 
 **Creazione automatica**
 
-In questa modalità il modello `AggregateKey`
+In questa modalità il modello `AggregateKey`, se non esistente viene creato durante la chiamata al metodo [`PayloadSensitizer::sensitize(array $serializedObject): array`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PayloadSensitizer.php#L41). La chiave viene creata se non esiste, diversamente usa quella esistente:
+
+```php
+$decryptedAggregateKey = $this->automaticAggregateKeyCreation ?
+   $this->createAggregateKeyIfDoesNotExist($aggregateId) :
+   $this->obtainDecryptedAggregateKeyOrError($aggregateId);
+```
 
 **Creazione manuale**
 
