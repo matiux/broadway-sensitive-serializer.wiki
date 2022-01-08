@@ -15,7 +15,9 @@ La libreria mette a disposizione un'implementazione di questa interfaccia che st
 La libreria mette a disposizione un'implementazione di questa interfaccia basta su openssl: `OpenSSLKeyGenerator`
 
 ### AggregateKeys
-È l'interfaccia per il repository che si occupa della persistenza della `AGGREGATE_KEY` attraverso il Modello `Matiux\Broadway\SensitiveSerializer\DataManager\Domain\Aggregate\AggregateKey`, È disponibile un'implementazione basata su DBAL installando la libreria [Broadway Sensitive Serializer DBAL](https://github.com/matiux/broadway-sensitive-serializer-dbal)
+È l'interfaccia per il repository che si occupa della persistenza della `AGGREGATE_KEY` attraverso il Modello `Matiux\Broadway\SensitiveSerializer\DataManager\Domain\Aggregate\AggregateKey`, Chiede l'implementazione dei metodi `add`, `withAggregateId` e `update`. 
+
+È disponibile un'implementazione basata su DBAL installando la libreria [Broadway Sensitive Serializer DBAL](https://github.com/matiux/broadway-sensitive-serializer-dbal).
 
 
 ## Architecture diagram
