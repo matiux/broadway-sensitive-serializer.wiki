@@ -14,15 +14,15 @@ La libreria mette a disposizione un'implementazione di questa interfaccia che st
 
 La libreria mette a disposizione un'implementazione di questa interfaccia basta su openssl: [`OpenSSLKeyGenerator`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Infrastructure/Domain/Service/OpenSSLKeyGenerator.php)
 
-### AggregateKeys
-È l'interfaccia per il repository che si occupa della persistenza della `AGGREGATE_KEY` attraverso il Modello `AggregateKey`, Chiede l'implementazione dei metodi `add`, `withAggregateId` e `update`. 
+### [AggregateKeys](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Aggregate/AggregateKeys.php)
+È l'interfaccia per il repository che si occupa della persistenza della `AGGREGATE_KEY` attraverso il Modello [`AggregateKey`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Aggregate/AggregateKey.php). Chiede l'implementazione dei metodi `add`, `withAggregateId` e `update`. 
 
 È disponibile un'implementazione basata su DBAL installando la libreria [Broadway Sensitive Serializer DBAL](https://github.com/matiux/broadway-sensitive-serializer-dbal).
 
 ## Serializer
 
-### BroadwaySerializerDecorator
-È la classe astratta che rappresenta il decoratore del serializzatore originale di Broadway. Implementa l'interfaccia `Broadway\Serializer\Serializer` e dipende da un oggetto `Broadway\Serializer\Serializer`.
+### [BroadwaySerializerDecorator](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/BroadwaySerializerDecorator.php)
+È la classe astratta che rappresenta il decoratore del serializzatore originale di Broadway. Implementa l'interfaccia [`Broadway\Serializer\Serializer`](https://github.com/broadway/broadway/blob/master/src/Broadway/Serializer/Serializer.php) e dipende da un oggetto [`Broadway\Serializer\Serializer`](https://github.com/broadway/broadway/blob/master/src/Broadway/Serializer/Serializer.php).
 
 ### SensitiveSerializer
 È il serializzatore concreto implementato dalla libreria. Estende `BroadwaySerializerDecorator` e dipende da un oggetto `Broadway\Serializer\Serializer` (si può passare il serializzatore Broadway standard, `SimpleInterfaceSerializer`) e da un oggetto `SensitizerStrategy`.
