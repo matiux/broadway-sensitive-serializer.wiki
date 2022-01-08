@@ -57,5 +57,5 @@ Quando si istanzia l'`EventSourcingRepository` è necessario iniettare un serial
 
 Concentriamoci per ora sul metodo `Broadway\Serializer::serialize($object): array` che, come si legge dalla firma, ritorna un array che successivamente viene convertito in json grazie alla funzione `json_encode()` di PHP.
 
-## La proposta
+## Implementazione della proposta
 È proprio sul serializzatore che questa libreria interviene. L'idea è quella di decorare il serializzare nativo di Broadway aggiungendogli la capacità di sensibilizzare e desensibilizzare i payload degli eventi, o meglio le sue chiavi, in base a 2 strategie che vedremo successivamente.
