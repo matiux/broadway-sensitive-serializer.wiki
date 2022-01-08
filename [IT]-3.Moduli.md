@@ -31,7 +31,7 @@ La libreria mette a disposizione un'implementazione di questa interfaccia basta 
 La libreria mette a disposizioni due diverse tipologie di sensibilizzazione dei payload degli aventi, Whole e Partial.
 
 ## Whole Strategy
-La strategia Whole tende a criptare tutte le chiavi del payload dell'evento ad eccezione dell id dell'aggregato e la data di emissione dell'evento.
+La strategia Whole ha come scopo quello di criptare tutte le chiavi del payload dell'evento ad eccezione dell id dell'aggregato e la data di emissione dell'evento.
 
 ```json
 {
