@@ -28,8 +28,31 @@ La libreria mette a disposizione un'implementazione di questa interfaccia basta 
 È il serializzatore concreto implementato dalla libreria. Estende [`BroadwaySerializerDecorator`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/BroadwaySerializerDecorator.php) e dipende da un oggetto [`Broadway\Serializer\Serializer`](https://github.com/broadway/broadway/blob/master/src/Broadway/Serializer/Serializer.php) (si può passare il serializzatore Broadway standard, [`SimpleInterfaceSerializer`](https://github.com/broadway/broadway/blob/master/src/Broadway/Serializer/SimpleInterfaceSerializer.php)) e da un oggetto [`SensitizerStrategy`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/SensitizerStrategy.php).
 
 # Strategie di sensibilizzazione
+La libreria mette a disposizioni due diverse tipologie di sensibilizzazione dei payload degli aventi, Whole e Partial.
 
 ## Whole Strategy
+La strategia Whole tende a criptare tutte le chiavi del payload dell'evento ad eccezione dell id dell'aggregato e la data di emissione dell'evento.
+
+```json
+{
+    "class": "SensitiveUser\\User\\Domain\\Event\\UserRegistered",
+    "payload": {
+        "email": "#-#OFLfN9XDKtWrmCmUb6mhY0Iz2V6wtam0pcqs6vDJFRU=:bxQo+zXfjUgrD0jHuht0mQ==",
+        "id": "b0fce205-d816-46ac-886f-06de19236750",
+        "name": "#-#EXWLg\/JANMK\/M+DmlpnOyQ==:bxQo+zXfjUgrD0jHuht0mQ==",
+        "occurred_at": "2022-01-08T14:25:13.483+00:00",
+        "surname": "#-#2Iuofg4NKKPLAG2kdJrbmQ==:bxQo+zXfjUgrD0jHuht0mQ=="
+    }
+}
+```
+
+La classe di riferimento per questa strategia è [`WholePayloadSensitizer`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php). 
+
+### Creazione automatica dell'[AggregateKeys](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Aggregate/AggregateKeys.php
+
+### Esclusione delle chiavi
+
+La chiave `id` può essere configurata in fase di creazione della strategia tramite l'attributo [`WholePayloadSensitizer::$excludedIdKey`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php#L33). Allo Stesso modo è possibile indicare una lista di chiavi che si vogliono escludere dalla criptazione tramite l'attributo [`WholePayloadSensitizer::$excludedKeys`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php#L32)
 
 ## Partial Strategy
 
