@@ -99,3 +99,16 @@ Concentriamoci per ora sul metodo `Broadway\Serializer::serialize($object): arra
     }
 }
 ```
+
+## Criptazione a doppia chiave
+
+Come detto sopra, alla creazione di un nuovo Aggregato viene creata anche la sua chiave e persistita nell'apposita tabella. Ogni aggregato ha la sua chiave così da poter invalidare singoli Aggregati su richiesta. Per migliorare la sicurezza, la chiave dell'aggregato, che chiameremo `AGGREGATE_KEY` è a sua volta criptata tramite quella che chiameremo `AGGREGATE_MASTER_KEY`.
+
+### AGGREGATE_KEY
+* È persistita nel database ed è in relazione 1:1 con l'aggregato
+* È criptata grazie alla `AGGREGATE_MASTER_KEY`. Questo per evitare che a seguito di una violazione del database, si possano decriptare gli eventi.
+* Può essere cancellata così da rendere l'Aggregato non più decriptabile
+
+### AGGREGATE_MASTER_KEY
+* È una unica per tutte le `AGGREGATE_KEY`
+* Non è persistita nel database. È impostata in una variabile d'ambiente o comunque sul server. In futuro saranno disponibili più driver per ottenere la chiave
