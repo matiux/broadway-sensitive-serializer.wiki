@@ -46,13 +46,16 @@ La strategia Whole ha come scopo quello di criptare tutte le chiavi del payload 
 }
 ```
 
-La classe di riferimento per questa strategia è [`WholePayloadSensitizer`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php). 
+La classe di riferimento per questa strategia è [`WholePayloadSensitizer`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php). Mentre la strategia client è [`WholePayloadSensitizer`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizerStrategy.php). Questa classe dipende da `WholePayloadSensitizer` e da un [registro](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizerRegistry.php) che deve essere inizializzato con un `class-string[]` contenete la lista dei FQN degli eventi che si vogliono rendere soggetti alla criptazione. Questo implica quindi che non tutti gli eventi saranno criptati, ma lo si potrà scegliere in modo selettivo popolando il registro.
+
 
 ### Esclusione delle chiavi
 
 La chiave `id` può essere configurata in fase di creazione della strategia tramite l'attributo [`WholePayloadSensitizer::$excludedIdKey`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php#L33). Allo Stesso modo è possibile indicare una lista di chiavi che si vogliono escludere dalla criptazione tramite l'attributo [`WholePayloadSensitizer::$excludedKeys`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php#L32)
 
 ## Partial Strategy
+
+La strategia Partial prevede la creazione di specifici `Sensitizer` al fine di sensibilizzare solo una parte del payload in base alle esigenze. Questi Sensitizers estendono la classe astratta [`PayloadSensitizer`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PayloadSensitizer.php) e...
 
 # Creazione automatica del modello [AggregateKey](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Aggregate/AggregateKey.php)
 
