@@ -27,5 +27,11 @@ La libreria mette a disposizione un'implementazione di questa interfaccia basta 
 ### [SensitiveSerializer](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/SensitiveSerializer.php)
 È il serializzatore concreto implementato dalla libreria. Estende [`BroadwaySerializerDecorator`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/BroadwaySerializerDecorator.php) e dipende da un oggetto [`Broadway\Serializer\Serializer`](https://github.com/broadway/broadway/blob/master/src/Broadway/Serializer/Serializer.php) (si può passare il serializzatore Broadway standard, [`SimpleInterfaceSerializer`](https://github.com/broadway/broadway/blob/master/src/Broadway/Serializer/SimpleInterfaceSerializer.php)) e da un oggetto [`SensitizerStrategy`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/SensitizerStrategy.php).
 
+# Strategie di sensibilizzazione
+
+## Whole Strategy
+
+## Partial Strategy
+
 # Architecture diagram
 ![Architecture diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/e0b35b968020f4eccc4c2975a4eafe36279cc024/doc/broadway-sensitive-serializer-architecture.svg)
