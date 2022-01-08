@@ -12,7 +12,7 @@ ES (Event Sourcing), utilizzato insieme a CQRS, "trasforma" la parte di scrittur
 ### Immutabilità dell'Event Store
 Quando utilizziamo il pattern CQRS+ES abbiamo quindi un Event Store nel quale verranno scritti tutti gli eventi in ordine cronologico e raggruppati per ogni modello. L'Event Store è per sua natura immutabile; dopo aver scritto un evento, questo non potrà mai più essere modificato. Se necessario verranno emessi eventi di compensazione per sopperire agli eventi precedenti. Immaginate un conto bancario e la relativa lista dei movimenti, e pensate a un evento di compensazione come a un movimento di storno.
 
-### Art. 17 GDPR - Diritto alla cancellazione - Diritto all'oblio
+### Art. 17 GDPR - Oblio
 La normativa dice: L'interessato ha il diritto di ottenere dal titolare del trattamento la cancellazione dei dati personali che lo riguardano senza ingiustificato ritardo e il titolare del trattamento ha l'obbligo di cancellare senza ingiustificato ritardo i dati personali. [Versione completa](https://www.altalex.com/documents/news/2018/04/12/articolo-17-gdpr-diritto-all-oblio)
 
 ### CQRS + ES + GDPR
