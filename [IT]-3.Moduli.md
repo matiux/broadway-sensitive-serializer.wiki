@@ -24,8 +24,8 @@ La libreria mette a disposizione un'implementazione di questa interfaccia basta 
 ### [BroadwaySerializerDecorator](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/BroadwaySerializerDecorator.php)
 È la classe astratta che rappresenta il decoratore del serializzatore originale di Broadway. Implementa l'interfaccia [`Broadway\Serializer\Serializer`](https://github.com/broadway/broadway/blob/master/src/Broadway/Serializer/Serializer.php) e dipende da un oggetto [`Broadway\Serializer\Serializer`](https://github.com/broadway/broadway/blob/master/src/Broadway/Serializer/Serializer.php).
 
-### SensitiveSerializer
-È il serializzatore concreto implementato dalla libreria. Estende `BroadwaySerializerDecorator` e dipende da un oggetto `Broadway\Serializer\Serializer` (si può passare il serializzatore Broadway standard, `SimpleInterfaceSerializer`) e da un oggetto `SensitizerStrategy`.
+### [SensitiveSerializer](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/SensitiveSerializer.php)
+È il serializzatore concreto implementato dalla libreria. Estende [`BroadwaySerializerDecorator`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/BroadwaySerializerDecorator.php) e dipende da un oggetto [`Broadway\Serializer\Serializer`](https://github.com/broadway/broadway/blob/master/src/Broadway/Serializer/Serializer.php) (si può passare il serializzatore Broadway standard, [`SimpleInterfaceSerializer`](https://github.com/broadway/broadway/blob/master/src/Broadway/Serializer/SimpleInterfaceSerializer.php)) e da un oggetto [`SensitizerStrategy`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/SensitizerStrategy.php).
 
 ## Architecture diagram
 ![Architecture diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/e0b35b968020f4eccc4c2975a4eafe36279cc024/doc/broadway-sensitive-serializer-architecture.svg)
