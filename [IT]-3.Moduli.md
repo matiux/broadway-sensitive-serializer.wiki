@@ -80,5 +80,7 @@ $user = User::create($userId, $name, $surname, $email, $registrationDate);
 $users->add($user);
 ```
 
+In linea generale il modo corretto per gestire la cosa in entrambe le modalità, sarebbe di eseguire il servizio di dominio in modo atomico, all'interno di una transazione. La libreria [ddd-starter-pack](https://github.com/matiux/ddd-starter-pack) fornire alcune astrazioni convenienti per gestire la cosa: [TransactionalApplicationServiceTest](https://github.com/matiux/ddd-starter-pack/blob/v3/tests/Integration/DDDStarterPack/Service/Application/TransactionalApplicationServiceTest.php)
+
 # Diagramma architetturale
 ![Architecture diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/e0b35b968020f4eccc4c2975a4eafe36279cc024/doc/broadway-sensitive-serializer-architecture.svg)
