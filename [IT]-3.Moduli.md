@@ -59,7 +59,7 @@ La strategia Partial prevede la creazione di specifici `Sensitizer` al fine di s
 
 Una volta definiti i Sensitizers vanno usati per inizializzare il [`registro PartialPayloadSensitizerRegistry`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PartialPayloadStrategy/PartialPayloadSensitizerRegistry.php#L17) specifico di questa strategia.
 
-La classe client della strategia è [`WholePayloadSensitizerStrategy`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PartialPayloadStrategy/PartialPayloadSensitizerStrategy.php) che dipende unicamente dal WholePayloadSensitizerStrategy.
+La classe client della strategia è [`WholePayloadSensitizerStrategy`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PartialPayloadStrategy/PartialPayloadSensitizerStrategy.php) che dipende unicamente dal WholePayloadSensitizerStrategy. Un esempio di implementazione è presente nel [test](https://github.com/matiux/broadway-sensitive-serializer/blob/master/tests/Integration/SensitiveSerializer/Serializer/Strategy/PartialPayloadStrategy/PartialPayloadSensitizerStrategyTest.php#L188).
 
 # Creazione automatica del modello [AggregateKey](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Aggregate/AggregateKey.php)
 
