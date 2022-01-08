@@ -50,11 +50,11 @@ La classe di riferimento per questa strategia è [`WholePayloadSensitizer`](http
 
 ### Creazione automatica del modello [AggregateKey](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Aggregate/AggregateKey.php)
 
-Il parametro [`PayloadSensitizer::$automaticAggregateKeyCreation`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PayloadSensitizer.php) determina se il modello `AggregateKey` deve essere creato automaticamente in fase si serializzazione / deserializzazione, oppure se lo si vuole creare manualmente
+Il parametro [`PayloadSensitizer::$automaticAggregateKeyCreation`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PayloadSensitizer.php) determina se il modello `AggregateKey` deve essere creato automaticamente in fase di serializzazione, oppure se lo si vuole creare manualmente. Il controllo di esistenza del modello non viene effettuato nel metodo [`PayloadSensitizer::desensitize(array $serializedObject): array`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PayloadSensitizer.php#L106) in quanto sarebbe un controsenso; il processo di salvataggio degli eventi parte con il salvataggio e la relativa serializzazione di un primo evento, quindi quando si chiama il metodo `desensitize` si da per scontato che l'`AggregateKey` sia già stato creato. Diversamente verrà sollevata un'eccezione.
 
 **Creazione automatica**
 
-In questa modalità 
+In questa modalità il modello `AggregateKey`
 
 **Creazione manuale**
 
