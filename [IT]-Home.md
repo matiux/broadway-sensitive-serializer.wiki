@@ -7,3 +7,5 @@ CQRS (Command Query Responsibility Segregation) punta a separare le responsabili
 
 ## ES
 ES (Event Sourcing), utilizzato insieme a CQRS, "trasforma" la parte di scrittura dei modelli del CQRS, in un susseguirsi di eventi che vengono persistiti in un Event Store, una specifica tabella o data store che funge da registro cronologico e immutabile degli eventi. L'idea è che i comandi eseguiti su un modello, generano eventi che vengono persistiti nell'event store. In questa tabella ci sono tutti gli eventi occorsi per un determinato modello. L'event store è quindi un sistema di registrazione di tutti gli eventi che, se riapplicati dal primo all'ultimo al modello, lo portano al suo ultimo stato. Diversamente potrebbe essere possibile vedere lo stato di un modello indietro nel tempo. 
+
+## Immutabilità dell'event store
