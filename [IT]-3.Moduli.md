@@ -1,7 +1,7 @@
-## Moduli della libreria
+# Moduli della libreria
 La libreria è composta da 2 Moduli, `DataManager` e `Serializer`
 
-## Data Manager
+# Data Manager
 Il modulo `DataManager` si occupa della criptazione e decriptazione dei dati, della creazione delle `AGGREGATE_KEY` e dell'orchestrazione delle logiche inerenti la sensibilizzazione e desensibilizzazione degli eventi.
 
 ### [SensitiveDataManager](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Service/SensitiveDataManager.php)
@@ -19,7 +19,7 @@ La libreria mette a disposizione un'implementazione di questa interfaccia basta 
 
 È disponibile un'implementazione basata su DBAL installando la libreria [Broadway Sensitive Serializer DBAL](https://github.com/matiux/broadway-sensitive-serializer-dbal).
 
-## Serializer
+# Serializer
 
 ### [BroadwaySerializerDecorator](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/BroadwaySerializerDecorator.php)
 È la classe astratta che rappresenta il decoratore del serializzatore originale di Broadway. Implementa l'interfaccia [`Broadway\Serializer\Serializer`](https://github.com/broadway/broadway/blob/master/src/Broadway/Serializer/Serializer.php) e dipende da un oggetto [`Broadway\Serializer\Serializer`](https://github.com/broadway/broadway/blob/master/src/Broadway/Serializer/Serializer.php).
@@ -27,5 +27,5 @@ La libreria mette a disposizione un'implementazione di questa interfaccia basta 
 ### [SensitiveSerializer](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/SensitiveSerializer.php)
 È il serializzatore concreto implementato dalla libreria. Estende [`BroadwaySerializerDecorator`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/BroadwaySerializerDecorator.php) e dipende da un oggetto [`Broadway\Serializer\Serializer`](https://github.com/broadway/broadway/blob/master/src/Broadway/Serializer/Serializer.php) (si può passare il serializzatore Broadway standard, [`SimpleInterfaceSerializer`](https://github.com/broadway/broadway/blob/master/src/Broadway/Serializer/SimpleInterfaceSerializer.php)) e da un oggetto [`SensitizerStrategy`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/SensitizerStrategy.php).
 
-## Architecture diagram
+# Architecture diagram
 ![Architecture diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/e0b35b968020f4eccc4c2975a4eafe36279cc024/doc/broadway-sensitive-serializer-architecture.svg)
