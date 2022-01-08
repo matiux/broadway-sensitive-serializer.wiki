@@ -54,14 +54,11 @@ La chiave `id` può essere configurata in fase di creazione della strategia tram
 
 ## Partial Strategy
 
-# Architecture diagram
-![Architecture diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/e0b35b968020f4eccc4c2975a4eafe36279cc024/doc/broadway-sensitive-serializer-architecture.svg)
-
-## Creazione automatica del modello [AggregateKey](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Aggregate/AggregateKey.php)
+# Creazione automatica del modello [AggregateKey](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Aggregate/AggregateKey.php)
 
 Il parametro [`PayloadSensitizer::$automaticAggregateKeyCreation`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PayloadSensitizer.php) determina se il modello `AggregateKey` deve essere creato automaticamente in fase di serializzazione, oppure se lo si vuole creare manualmente. Il controllo di esistenza del modello non viene effettuato nel metodo [`PayloadSensitizer::desensitize(array $serializedObject): array`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PayloadSensitizer.php#L106) in quanto sarebbe un controsenso; il processo di salvataggio degli eventi parte con il salvataggio e la relativa serializzazione di un primo evento, quindi quando si chiama il metodo `desensitize` si da per scontato che l'`AggregateKey` sia già stato creato. Diversamente verrà sollevata un'eccezione.
 
-### Creazione automatica
+## Creazione automatica
 
 In questa modalità il modello `AggregateKey`, se non esistente viene creato durante la chiamata al metodo [`PayloadSensitizer::sensitize(array $serializedObject): array`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PayloadSensitizer.php#L41). La chiave viene creata se non esiste, diversamente usa quella esistente:
 
@@ -71,6 +68,9 @@ $decryptedAggregateKey = $this->automaticAggregateKeyCreation ?
    $this->obtainDecryptedAggregateKeyOrError($aggregateId);
 ```
 
-### Creazione manuale
+## Creazione manuale
 
 bbb
+
+# Architecture diagram
+![Architecture diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/e0b35b968020f4eccc4c2975a4eafe36279cc024/doc/broadway-sensitive-serializer-architecture.svg)
