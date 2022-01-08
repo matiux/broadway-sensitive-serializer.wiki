@@ -50,11 +50,11 @@ La classe di riferimento per questa strategia è [`WholePayloadSensitizer`](http
 
 ### Creazione automatica del modello [AggregateKey](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Aggregate/AggregateKey.php)
 
-Il parametro [`WholePayloadSensitizer::$automaticAggregateKeyCreation`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php) determina se il modello AggregateKey deve essere creato automaticamente in fase si serializzazione / deserializzazione, oppure se lo si vuole creare manualmente
+Il parametro [`PayloadSensitizer::$automaticAggregateKeyCreation`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PayloadSensitizer.php) determina se il modello `AggregateKey` deve essere creato automaticamente in fase si serializzazione / deserializzazione, oppure se lo si vuole creare manualmente
 
 **Creazione automatica**
 
-aaa
+In questa modalità 
 
 **Creazione manuale**
 
