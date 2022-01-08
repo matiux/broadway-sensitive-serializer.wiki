@@ -50,3 +50,5 @@ private function insertMessage(Connection $connection, DomainMessage $domainMess
     $connection->insert($this->tableName, $data);
 }
 ```
+
+Quando si istanzia l'`EventSourcingRepository` è necessario iniettare un serializzatore (`$this->payloadSerializer`) che nel caso dell'implementazione di default di Broadway si tratta di `SimpleInterfaceSerializer` che implementa l'interfaccia `Broadway\Serializer`. `SimpleInterfaceSerializer` non fa altro che chiamare sull'evento da serializzare il metodo `Broadway\Serializer::serialize($object): array` o `Broadway\Serializer::deserialize(array $serializedObject)` nel caso si tratti di lettura dall'Event Store dove è necessario ricreare l'evento a partire dal payload.
