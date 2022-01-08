@@ -22,7 +22,10 @@ La libreria mette a disposizione un'implementazione di questa interfaccia basta 
 ## Serializer
 
 ### BroadwaySerializerDecorator
-È il decoratore del serializzatore originale di Broadway. Implementa l'interfaccia `Broadway\Serializer\Serializer` e dipende da un oggetto `Broadway\Serializer\Serializer`.
+È la classe astratta che rappresenta il decoratore del serializzatore originale di Broadway. Implementa l'interfaccia `Broadway\Serializer\Serializer` e dipende da un oggetto `Broadway\Serializer\Serializer`.
+
+### SensitiveSerializer
+È il serializzatore concreto implementato dalla libreria. Estende `BroadwaySerializerDecorator` e dipende da un oggetto `Broadway\Serializer\Serializer` (si può passare il serializzatore Broadway standard, `SimpleInterfaceSerializer`) e da un oggetto `SensitizerStrategy`.
 
 ## Architecture diagram
 ![Architecture diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/e0b35b968020f4eccc4c2975a4eafe36279cc024/doc/broadway-sensitive-serializer-architecture.svg)
