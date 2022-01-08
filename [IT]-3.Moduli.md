@@ -9,5 +9,11 @@ Il modulo `DataManager` si occupa della criptazione e decriptazione dei dati, de
 
 La libreria mette a disposizione un'implementazione di questa interfaccia che strutta l'algoritmo AES256: `AES256SensitiveDataManager`
 
+### Interfaccia KeyGenerator
+È l'interfaccia per i servizi di creazione delle `AGGREGATE_KEY`. Chiede l'implementazione del metodo `generate`.
+
+La libreria mette a disposizione un'implementazione di questa interfaccia basta su openssl: `OpenSSLKeyGenerator`
+
+
 ## Architecture diagram
 ![Architecture diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/e0b35b968020f4eccc4c2975a4eafe36279cc024/doc/broadway-sensitive-serializer-architecture.svg)
