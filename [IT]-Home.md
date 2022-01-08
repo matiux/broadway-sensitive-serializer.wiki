@@ -2,11 +2,12 @@
 
 L'idea dietro a questo progetto è quella di rendere compliant un sistema CQRS + ES, nello specifico implementato attraverso la libreria [Broadway](https://github.com/broadway/broadway), con il regolamento generale sulla protezione dei dati (GDPR), in particolare con il diritto all'oblio.
 
-## CQRS
+## Concetti base
+### CQRS
 CQRS (Command Query Responsibility Segregation) punta a separare le responsabilità per le query e per i comandi. Si tratta di un pattern che separa le operazioni di lettura e scrittura su un determinato modello. Questo, nella pratica, vede oggetti concreti differenti e separati in modelli di scrittura e modelli di lettura. Questo pattern può quindi portare ad avere differenti tabelle o data store in cui i dati sono separati in base a che si tratti di un comando (scrittura) o di una query (lettura). Separazione a parte, verrà comunque persistito l'ultimo stato del modello come avviene nei sistemi CRUD tradizionali.
 
-## ES
+### ES
 ES (Event Sourcing), utilizzato insieme a CQRS, "trasforma" la parte di scrittura dei modelli del CQRS, in un susseguirsi di eventi che vengono persistiti in un Event Store, una specifica tabella o data store che funge da registro cronologico e immutabile degli eventi. L'idea è che i comandi eseguiti su un modello, generano eventi che vengono persistiti nell'Event Store. In questa tabella ci sono tutti gli eventi occorsi per un determinato modello. L'Event Store è quindi un sistema di registrazione di tutti gli eventi che, se riapplicati dal primo all'ultimo al modello, lo portano al suo ultimo stato. Diversamente potrebbe essere possibile vedere lo stato di un modello indietro nel tempo. Questi eventi poi, se ascoltati da specifici Listeners, possono proiettare delle viste specifiche (Read Model) o generare nuovi comandi. Le viste saranno quindi i modelli (persistiti in tabelle diverse dall'Event Store o addirittura un diverso Data Store)  utilizzati dalle query di lettura.
 
-## Immutabilità dell'Event Store
+### Immutabilità dell'Event Store
 Quando utilizziamo il pattern CQRS+ES abbiamo quindi un Event Store nel quale verranno scritti tutti gli eventi in ordine cronologico e raggruppati per ogni modello. L'Event Store è per sua natura immutabile; dopo aver scritto un evento, questo non potrà mai più essere modificato. Se necessario verranno emessi eventi di compensazione per sopperire agli eventi precedenti.
