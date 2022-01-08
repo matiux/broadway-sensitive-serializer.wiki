@@ -70,7 +70,15 @@ $decryptedAggregateKey = $this->automaticAggregateKeyCreation ?
 
 ## Creazione manuale
 
-bbb
+In questa modalità il modello `AggregateKey` deve esistere, se non c'è verrà sollevata un'eccezione. Questa modalità implica la creazione anticipata del modello. Il momento più conveniente potrebbe essere durante la creazione dell'Aggregato.
 
-# Architecture diagram
+```php
+$aggregateKeyManager->createAggregateKey($userId);
+
+$user = User::create($userId, $name, $surname, $email, $registrationDate);
+
+$users->add($user);
+```
+
+# Diagramma architetturale
 ![Architecture diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/e0b35b968020f4eccc4c2975a4eafe36279cc024/doc/broadway-sensitive-serializer-architecture.svg)
