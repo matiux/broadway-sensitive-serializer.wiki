@@ -48,7 +48,9 @@ La strategia Whole ha come scopo quello di criptare tutte le chiavi del payload 
 
 La classe di riferimento per questa strategia è [`WholePayloadSensitizer`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php). 
 
-### Creazione automatica dell'[AggregateKeys](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Aggregate/AggregateKeys.php)
+### Creazione automatica dell'[AggregateKey](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Aggregate/AggregateKey.php)
+
+Il parametro 
 
 ### Esclusione delle chiavi
 
