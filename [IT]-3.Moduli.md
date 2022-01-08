@@ -5,14 +5,14 @@ La libreria è composta da 2 Moduli, `DataManager` e `Serializer`
 Il modulo `DataManager` si occupa della criptazione e decriptazione dei dati, della creazione delle `AGGREGATE_KEY` e dell'orchestrazione delle logiche inerenti la sensibilizzazione e desensibilizzazione degli eventi.
 
 ### [SensitiveDataManager](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Service/SensitiveDataManager.php)
-È l'interfaccia per i servizi di criptazione e decriptazione di stringhe. Chiede l'implementazione dei metodi `encrypt` e `decrypt`, nei quali implementare la propria logica concreta. L'interfaccia mette anche a disposizione la costante pubblica `SensitiveDataManager::IS_SENSITIZED_INDICATOR` che viene utilizzata come prefisso nelle stringhe criptate al fine di capire se una stringa è in chiaro o no. Questa verifica la si può fare con il tool `SensitiveTool::isSensitized(string $data): bool`.
+È l'interfaccia per i servizi di criptazione e decriptazione di stringhe. Chiede l'implementazione dei metodi `encrypt` e `decrypt`, nei quali implementare la propria logica concreta. L'interfaccia mette anche a disposizione la costante pubblica [`SensitiveDataManager::IS_SENSITIZED_INDICATOR`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Service/SensitiveDataManager.php#L9) che viene utilizzata come prefisso nelle stringhe criptate al fine di capire se una stringa è in chiaro o no. Questa verifica la si può fare con il tool [`SensitiveTool::isSensitized(string $data): bool`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Service/SensitiveTool.php#L17).
 
-La libreria mette a disposizione un'implementazione di questa interfaccia che strutta l'algoritmo AES256: `AES256SensitiveDataManager`
+La libreria mette a disposizione un'implementazione di questa interfaccia che strutta l'algoritmo AES256: [`AES256SensitiveDataManager`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Infrastructure/Domain/Service/AES256SensitiveDataManager.php)
 
-### KeyGenerator
+### [KeyGenerator](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Service/KeyGenerator.php)
 È l'interfaccia per i servizi di creazione delle `AGGREGATE_KEY`. Chiede l'implementazione del metodo `generate`.
 
-La libreria mette a disposizione un'implementazione di questa interfaccia basta su openssl: `OpenSSLKeyGenerator`
+La libreria mette a disposizione un'implementazione di questa interfaccia basta su openssl: [`OpenSSLKeyGenerator`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Infrastructure/Domain/Service/OpenSSLKeyGenerator.php)
 
 ### AggregateKeys
 È l'interfaccia per il repository che si occupa della persistenza della `AGGREGATE_KEY` attraverso il Modello `AggregateKey`, Chiede l'implementazione dei metodi `add`, `withAggregateId` e `update`. 
