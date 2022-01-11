@@ -1,6 +1,6 @@
 ## Introduction
 
-L'idea dietro a questo progetto è quella di rendere compliant un sistema CQRS + ES, nello specifico implementato attraverso la libreria [Broadway](https://github.com/broadway/broadway), con il regolamento generale sulla protezione dei dati (GDPR), in particolare con il diritto all'oblio.
+The idea behind this project is to make a CQRS + ES system compliant, specifically implemented through the [Broadway](https://github.com/broadway/broadway) library, with the general data protection regulation (GDPR), in particular with the right to be forgotten.
 
 ## Basic concepts
 ### CQRS
