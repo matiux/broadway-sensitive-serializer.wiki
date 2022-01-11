@@ -35,7 +35,7 @@ $users->add($user);
 
 ## Serializzazione degli eventi
 
-Quando chiediamo a Broadway di persistere un Aggregato, l'`EventSourcingRepository` prende dall'aggregato tutti gli eventi non ancora committati e chiede alla specifica implementazione dell'Event Store di serializzarli per poi salvarli nell'implementazione scelta dell'Event Store. Ad esempio, nel caso nel caso di [DBALEventStore](https://github.com/broadway/event-store-dbal):
+Quando chiediamo a Broadway di persistere un Aggregato, l'`EventSourcingRepository` prende dall'Aggregato tutti gli eventi non ancora committati e chiede alla specifica implementazione dell'Event Store di serializzarli per poi salvarli. Ad esempio, nel caso nel caso di [DBALEventStore](https://github.com/broadway/event-store-dbal):
 
 ```php
 private function insertMessage(Connection $connection, DomainMessage $domainMessage): void
