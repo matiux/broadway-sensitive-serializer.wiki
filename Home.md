@@ -13,6 +13,8 @@ ES (Event Sourcing), used together with CQRS, "transforms" the writing part of t
 So using whole CQRS+ES pattern, we have an Event Store in which all events will be written in chronological order and grouped for each model  using aggregate id. Event Store is immutable by its nature; after writing an event, it can never change. If necessary, compensation events will be issued to compensate the previous events. Imagine a bank account and its list of transaction, and think of a compensation event as a reversal.
 
 ### Art. 17 GDPR -Right to be forgotten
+The lay says: The data subject shall have the right to obtain from the controller the erasure of personal data concerning him or her without undue delay and the controller shall have the obligation to erase personal data without undue delay... [Read the complete legislation](https://gdpr-info.eu/art-17-gdpr/)
+
 
 ### CQRS + ES + GDPR
 
