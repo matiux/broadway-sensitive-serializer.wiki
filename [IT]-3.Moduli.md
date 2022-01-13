@@ -53,6 +53,8 @@ La classe di riferimento per questa strategia è [`WholePayloadSensitizer`](http
 
 La chiave `id` può essere configurata in fase di creazione della strategia tramite l'attributo [`WholePayloadSensitizer::$excludedIdKey`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php#L33). Allo Stesso modo è possibile indicare una lista di chiavi che si vogliono escludere dalla criptazione tramite l'attributo [`WholePayloadSensitizer::$excludedKeys`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php#L32)
 
+## Partial Strategy
+
 ## Custom Strategy
 
 La strategia Custom prevede la creazione di specifici `Sensitizer` al fine di sensibilizzare solo una parte del payload in base alle esigenze. Questi Sensitizers estendono la classe astratta [`PayloadSensitizer`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PayloadSensitizer.php) che implica l'implementazione dei metodi [`PayloadSensitizer::generateSensitizedPayload(string $decryptedAggregateKey): array`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PayloadSensitizer.php#L101) e [`PayloadSensitizer::generateDesensitizedPayload(string $decryptedAggregateKey): array`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PayloadSensitizer.php#L122).
@@ -61,11 +63,10 @@ Una volta definiti i Sensitizers vanno usati per inizializzare il [`registro Cus
 
 La classe client della strategia è [`WholePayloadSensitizerStrategy`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/CustomPayloadStrategy/CustomPayloadSensitizerStrategy.php) che dipende unicamente dal WholePayloadSensitizerStrategy. Un esempio di implementazione è presente nel [test](https://github.com/matiux/broadway-sensitive-serializer/blob/master/tests/Integration/SensitiveSerializer/Serializer/Strategy/CustomPayloadStrategy/CustomPayloadSensitizerStrategyTest.php#L188).
 
-## Partial Strategy
-
 # Riepilogo strategie
-* Con la Custom Strategy hai pieno controllo su come intervenire sul payload
-* Con la Whole Strategy puoi all'occorrenza decidere cosa **non** criptare, ma non per singolo evento; escludi chiavi per tutti gli eventi soggetti a sensibilizzazione.
+* Con la Whole Strategy puoi all'occorrenza decidere cosa **non** criptare, ma non per singolo evento; puoi escludere chiavi per tutti gli eventi soggetti a sensibilizzazione.
+* Con la Partial Strategy definisci gli eventi che vuoi criptare, e per ogni evento definisci la lista di chiavi da escludere, tramite un semplice array.
+* Con la Custom Strategy hai pieno controllo su come intervenire sul payload.
 
 # Creazione automatica del modello [AggregateKey](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/DataManager/Domain/Aggregate/AggregateKey.php)
 
