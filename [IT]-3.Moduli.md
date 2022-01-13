@@ -53,7 +53,7 @@ La classe di riferimento per questa strategia è [`WholePayloadSensitizer`](http
 
 La chiave `id` può essere configurata in fase di creazione della strategia tramite l'attributo [`WholePayloadSensitizer::$excludedIdKey`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php#L33). Allo Stesso modo è possibile indicare una lista di chiavi che si vogliono escludere dalla criptazione tramite l'attributo [`WholePayloadSensitizer::$excludedKeys`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php#L32)
 
-**Run Whole Sensitization Strategy example**
+**Run Whole Strategy example**
 [example/WholeStrategy](example/WholeStrategy)
 ```shell
 ./dc up -d
@@ -72,6 +72,14 @@ $events = [
 
 new PartialPayloadSensitizerRegistry($events);
 ```
+**Run Partial Strategy example**
+[example/PartialStrategy](example/PartialStrategy)
+```shell
+./dc up -d
+./dc enter
+php example/PartialStrategy/example.php
+```
+
 
 ## Custom Strategy
 
@@ -80,6 +88,14 @@ La strategia Custom prevede la creazione di specifici `Sensitizer` al fine di se
 Una volta definiti i Sensitizers vanno usati per inizializzare il [`registro CustomPayloadSensitizerRegistry`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/CustomPayloadStrategy/CustomPayloadSensitizerRegistry.php#L17) specifico di questa strategia.
 
 La classe client della strategia è [`WholePayloadSensitizerStrategy`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/CustomPayloadStrategy/CustomPayloadSensitizerStrategy.php) che dipende unicamente dal WholePayloadSensitizerStrategy. Un esempio di implementazione è presente nel [test](https://github.com/matiux/broadway-sensitive-serializer/blob/master/tests/Integration/SensitiveSerializer/Serializer/Strategy/CustomPayloadStrategy/CustomPayloadSensitizerStrategyTest.php#L188).
+
+**Run Custom Strategy example**
+[example/CustomStrategy](example/CustomStrategy)
+```shell
+./dc up -d
+./dc enter
+php example/CustomStrategy/example.php
+```
 
 # Riepilogo strategie
 * Con la Whole Strategy puoi all'occorrenza decidere cosa **non** criptare, ma non per singolo evento; puoi escludere chiavi per tutti gli eventi soggetti a sensibilizzazione.
