@@ -53,6 +53,14 @@ La classe di riferimento per questa strategia è [`WholePayloadSensitizer`](http
 
 La chiave `id` può essere configurata in fase di creazione della strategia tramite l'attributo [`WholePayloadSensitizer::$excludedIdKey`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php#L33). Allo Stesso modo è possibile indicare una lista di chiavi che si vogliono escludere dalla criptazione tramite l'attributo [`WholePayloadSensitizer::$excludedKeys`](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/WholePayloadStrategy/WholePayloadSensitizer.php#L32)
 
+**Run Whole Sensitization Strategy example**
+[example/WholeStrategy](example/WholeStrategy)
+```shell
+./dc up -d
+./dc enter
+php example/WholeStrategy/example.php
+```
+
 ## Partial Strategy
 La strategia Partial prevede la criptazione selettiva e parametrizzata di un payload. Sarà sufficiente passare al registro [PartialPayloadSensitizerRegistry](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PartialStrategy/PartialPayloadSensitizerRegistry.php) un array con glie venti che si vogliono mettere sotto criptazione e per ogni evento, indicare le chiavi:
 
