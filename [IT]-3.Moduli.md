@@ -62,7 +62,7 @@ php example/WholeStrategy/example.php
 ```
 
 ## Partial Strategy
-La strategia Partial prevede la criptazione selettiva e parametrizzata di un payload. Sarà sufficiente passare al registro [PartialPayloadSensitizerRegistry](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PartialStrategy/PartialPayloadSensitizerRegistry.php) un array con glie venti che si vogliono mettere sotto criptazione e per ogni evento, indicare le chiavi:
+La strategia Partial, probabilmente la più conveniente, prevede la criptazione selettiva e parametrizzata di un payload. Sarà sufficiente passare al registro [PartialPayloadSensitizerRegistry](https://github.com/matiux/broadway-sensitive-serializer/blob/master/src/SensitiveSerializer/Serializer/Strategy/PartialStrategy/PartialPayloadSensitizerRegistry.php) un array con gli eventi che si vogliono mettere sotto criptazione e per ogni evento, indicare le chiavi:
 
 ```php
 $events = [
