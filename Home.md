@@ -29,3 +29,7 @@ This library propose a solution to the problem above.
 Instead of thinking in term of deleting or modifying events, the idea is to persist from the very beginning of the history, events in which payload (user information, or in general the event containing sensitive data) is encrypted by a encryption key specific for each Aggregate. As long as the key is present, the data can be encrypted and decrypted. When the key will be deleted (following a user request), the events will remain in the Event Store, but the payload, originally encrypted, will remain encrypted without the possibility of decryption. Thus, the story will remain unchanged, but the data is not understandable.
 
 **Projections**
+The sensitization operation is performed at a different time from the event projection, so the views will have the data decrypted to allow the read operations to work correctly. When a user makes use of the right to be forgotten, three things should happen:
+1. his encryption key will be deleted
+2. the views that contain his data will also be deleted
+3. and finally the events will be re projected so as to generate views with encrypted data
