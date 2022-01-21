@@ -31,7 +31,7 @@ Instead of thinking in term of deleting or modifying events, the idea is to pers
 
 **Projections**
 
-The sensitization operation is performed at a different time from the event projection, so the views will have the data decrypted to allow the read operations to work correctly. When a user makes use of the right to be forgotten, three things should happen:
-1. his encryption key will be deleted
-2. the views that contain his data will also be deleted
-3. and finally the events will be re projected so as to generate views with encrypted data
+The sensitization operation is performed at a different time from the event projection, so the views will have the data decrypted to allow the read operations to work correctly. When a user makes use of the right to be forgotten, you should do three things:
+1. Delete his encryption key
+2. Delete the views that contain his data
+3. Reproject events to regenerate views with encrypted data. (This will be easy as there is no encryption key for a specific Aggregate, reading it from the Event Store will be hydrated with the sensitized data)
