@@ -25,7 +25,7 @@ We have said that in CQRS+ES pattern the Event Store is immutable and we have al
 ### The proposal
 This library propose a solution to the problem above. 
 
-*Event Store*
+**Event Store**
 Instead of thinking in term of deleting or modifying events, the idea is to persist from the very beginning of the history, events in which payload (user information, or in general the event containing sensitive data) is encrypted by a encryption key specific for each Aggregate. As long as the key is present, the data can be encrypted and decrypted. When the key will be deleted (following a user request), the events will remain in the Event Store, but the payload, originally encrypted, will remain encrypted without the possibility of decryption. Thus, the story will remain unchanged, but the data is not understandable.
 
-*Projections*
+**Projections**
