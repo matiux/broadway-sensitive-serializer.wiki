@@ -35,3 +35,5 @@ The sensitization operation is performed at a different time from the event proj
 1. Delete his encryption key
 2. Delete the views that contain his data
 3. Reproject events to regenerate views with encrypted data. (This will be easy as there is no encryption key for a specific Aggregate, reading it from the Event Store will be hydrated with the sensitized data)
+
+[![Event Store diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/develop/doc/broadway-sensitive-serializer-es-representation.svg)](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/develop/doc/broadway-sensitive-serializer-es-representation.svg)
