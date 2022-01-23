@@ -35,10 +35,10 @@ Instead of thinking in terms of deleting or modifying events, the idea is to per
     "class": "SensitiveUser\\User\\Domain\\Event\\UserRegistered",
     "payload": {
         "id": "446effc9-4f5c-4369-8e89-91cb5c8509b9",
-        "occurred_at": "2022-01-08T14:22:38.065+00:00",
         "name": "Matteo",
         "surname": "Galacci",
         "email": "m.galacci@gmail.com"
+        "occurred_at": "2022-01-08T14:22:38.065+00:00",
     }
 }
 ```
@@ -48,11 +48,11 @@ Instead of thinking in terms of deleting or modifying events, the idea is to per
 {
     "class": "SensitiveUser\\User\\Domain\\Event\\UserRegistered",
     "payload": {
-        "email": "#-#OFLfN9XDKtWrmCmUb6mhY0Iz2V6wtam0pcqs6vDJFRU=:bxQo+zXfjUgrD0jHuht0mQ==",
         "id": "b0fce205-d816-46ac-886f-06de19236750",
         "name": "#-#EXWLg\/JANMK\/M+DmlpnOyQ==:bxQo+zXfjUgrD0jHuht0mQ==",
-        "occurred_at": "2022-01-08T14:25:13.483+00:00",
         "surname": "#-#2Iuofg4NKKPLAG2kdJrbmQ==:bxQo+zXfjUgrD0jHuht0mQ=="
+        "email": "#-#OFLfN9XDKtWrmCmUb6mhY0Iz2V6wtam0pcqs6vDJFRU=:bxQo+zXfjUgrD0jHuht0mQ==",
+        "occurred_at": "2022-01-08T14:25:13.483+00:00",
     }
 }
 ```
