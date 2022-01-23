@@ -29,6 +29,34 @@ This library proposes a solution to the problem above.
 
 Instead of thinking in terms of deleting or modifying events, the idea is to persist from the very beginning of the history, events in which payload (user information, or in general the event containing sensitive data) is encrypted by an encryption key specific for each Aggregate. As long as the key is present, the data can be encrypted and decrypted. When the key will be deleted (following a user request), the events will remain in the Event Store, but the payload, originally encrypted, will remain encrypted without the possibility of decryption. Thus, the story will remain unchanged, but the data is not understandable.
 
+**Normal payload**
+```json
+{
+    "class": "SensitiveUser\\User\\Domain\\Event\\UserRegistered",
+    "payload": {
+        "id": "446effc9-4f5c-4369-8e89-91cb5c8509b9",
+        "occurred_at": "2022-01-08T14:22:38.065+00:00",
+        "name": "Matteo",
+        "surname": "Galacci",
+        "email": "m.galacci@gmail.com"
+    }
+}
+```
+
+**Sensitized payload**
+```json
+{
+    "class": "SensitiveUser\\User\\Domain\\Event\\UserRegistered",
+    "payload": {
+        "email": "#-#OFLfN9XDKtWrmCmUb6mhY0Iz2V6wtam0pcqs6vDJFRU=:bxQo+zXfjUgrD0jHuht0mQ==",
+        "id": "b0fce205-d816-46ac-886f-06de19236750",
+        "name": "#-#EXWLg\/JANMK\/M+DmlpnOyQ==:bxQo+zXfjUgrD0jHuht0mQ==",
+        "occurred_at": "2022-01-08T14:25:13.483+00:00",
+        "surname": "#-#2Iuofg4NKKPLAG2kdJrbmQ==:bxQo+zXfjUgrD0jHuht0mQ=="
+    }
+}
+```
+
 **Projections**
 
 The sensitization operation is performed at a different time from the event projection, so the views will have the data decrypted to allow the read operations to work correctly. When a user makes use of the right to be forgotten, you should do three things:
