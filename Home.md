@@ -22,7 +22,7 @@ The lay says: The data subject shall have the right to obtain from the controlle
 ### CQRS + ES + GDPR
 We have said that in CQRS+ES pattern the Event Store is immutable and we have also said that to be compliant with the GDPR, a user can be request cancellation of his data. Thus said it seems a paradox, right? Because deleting user's data in a CQRS+ES system would mean either deleting events from Event Store or modifying existing events. Both things we cannot do. Compensation events cannot useful in this case as by going back in history, we could always recover user's data.
 
-### The proposal
+## The proposal
 This library proposes a solution to the problem above. 
 
 **Event Store**
