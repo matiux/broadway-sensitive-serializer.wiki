@@ -69,3 +69,7 @@ The sensitization operation is performed at a different time from the event proj
 3. Reproject events to regenerate views with encrypted data. (This will be easy as there is no encryption key for a specific Aggregate, reading it from the Event Store will be hydrated with the sensitized data)
 
 [![Event Store diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/develop/doc/broadway-sensitive-serializer-es-representation.svg)](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/develop/doc/broadway-sensitive-serializer-es-representation.svg)
+
+### Important note
+
+**It's important understand that the idea behind this project is not about general security or data leak. The idea behind this implementation is rather to make a CQRS + ES system compliant with the user's right of asking at any time to be forgotten, while keeping the system consistent.**
