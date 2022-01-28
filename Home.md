@@ -10,7 +10,7 @@ CQRS (Command Query Responsibility Segregation) is a pattern that aims to separa
 ES (Event Sourcing), used together with CQRS, "transforms" the writing part of the CQRS models into a succession of events that are persisted in an Event Store, a specific table or data store that acts as a chronological and immutable register of events. The idea is that commands executed on a model lead to the issue of events which are stored in the Event Store. In this table are persisted all events issued by a Model, with a specific incremental index, sometimes called playhead, that represents order in which the events have been issued; for each new Model (Aggregate), its events starts with `playhead = 0`. Event Store is therefore recording system for all events that, if re-applied to the model in same order of generation, bring it to its last state. Or it might be possible to see a previous status of a model. These events then, if listened to specific Listeners, can project views (Read Models) or generate new commands (Processor). The views will then be the models (persisted in tables other than the Event Store or even a different Data Store) used by the read queries.
 
 
-[![CQRS+ES diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/develop/doc/cqrs-es-diagram.png)](https://docs.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)
+[![CQRS+ES diagram](https://raw.githubusercontent.com/matiux/broadway-sensitive-serializer/develop/doc/cqrs-es-diagram.png)](https://docs.microsoft.com/en-us/azure/architecture/patterns/event-sourcing){:target="_blank"}
 
 
 ### Event Store immutability
