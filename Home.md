@@ -54,8 +54,8 @@ Instead of thinking in terms of deleting or modifying events, the idea is to per
     "payload": {
         "id": "b0fce205-d816-46ac-886f-06de19236750",
         "name": "Matteo",
-        "surname": "#-#2Iuofg4NKKPLAG2kdJrbmQ==:bxQo+zXfjUgrD0jHuht0mQ==" // Sensitized
-        "email": "#-#OFLfN9XDKtWrmCmUb6mhY0Iz2V6wtam0pcqs6vDJFRU=:bxQo+zXfjUgrD0jHuht0mQ==",
+        "surname": "#-#2Iuofg4NKKPLAG2kdJrbmQ==:bxQo+zXfjUgrD0jHuht0mQ==" //Sensitized
+        "email": "#-#OFLfN9XDKtWrmCmUb6mhY0Iz2V6wtam0pcqs6vDJFRU=:bxQo+zXfjUgrD0jHuht0mQ==", //Sensitized
         "occurred_at": "2022-01-08T14:22:38.065+00:00",
     }
 }
