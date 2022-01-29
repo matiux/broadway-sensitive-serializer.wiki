@@ -73,3 +73,5 @@ The sensitization operation is performed at a different time from the event proj
 ### Important note
 
 **It's important understand that the idea behind this project is not about general security or data leak. The idea behind this implementation is rather to make a CQRS + ES system compliant with the user's right of asking at any time to be forgotten, while keeping the system consistent.**
+
+Of course, you can use this library also in a different context of GDPR law, since that basically this library does nothing but decorate Broadway serializer, giving it the ability to encrypt and decypt payload og the events.
